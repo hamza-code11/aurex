@@ -1,0 +1,353 @@
+/* ===================================================
+   AUREX — Glassmorphism + Liquid Hover Design System
+   =================================================== */
+
+/* ============ GLASS SURFACES ============ */
+
+.glass {
+  position: relative;
+  background: color-mix(in srgb, var(--bg-card) 55%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    border-color 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Inner top highlight — gives glass depth */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.02) 30%,
+    transparent 60%,
+    rgba(182, 154, 112, 0.08) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Soft top light sheen */
+.glass::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="dark"] .glass {
+  background: color-mix(in srgb, #1a1e22 60%, transparent);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .glass::before {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.01) 30%,
+    transparent 60%,
+    rgba(182, 154, 112, 0.12) 100%
+  );
+}
+
+/* ============ GLASS VARIANTS ============ */
+
+.glass-sm {
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+.glass-lg {
+  border-radius: var(--radius-2xl);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+}
+
+.glass-strong {
+  background: color-mix(in srgb, var(--bg-card) 80%, transparent);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+}
+
+[data-theme="dark"] .glass-strong {
+  background: color-mix(in srgb, #1a1e22 82%, transparent);
+}
+
+/* ============ LIQUID HOVER ============ */
+
+.liquid {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 400ms ease,
+    box-shadow 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cursor-following radial glow (set --mx/--my via JS) */
+.liquid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(182, 154, 112, 0.18) 0%,
+    rgba(182, 154, 112, 0.06) 30%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.liquid:hover::before {
+  opacity: 1;
+}
+
+.liquid:hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: color-mix(in srgb, var(--accent-primary) 55%, transparent);
+  box-shadow:
+    0 20px 60px -15px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(182, 154, 112, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .liquid:hover {
+  box-shadow:
+    0 24px 70px -12px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(182, 154, 112, 0.25),
+    0 0 40px rgba(182, 154, 112, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Animated shine sweep on hover */
+.liquid::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 80%
+  );
+  transform: skewX(-20deg);
+  transition: left 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.liquid:hover::after {
+  left: 140%;
+}
+
+/* ============ LIQUID BORDER (animated gradient border) ============ */
+
+.liquid-border {
+  position: relative;
+  border-radius: var(--radius-xl);
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(182, 154, 112, 0.5),
+    rgba(182, 154, 112, 0.05) 40%,
+    rgba(182, 154, 112, 0.5)
+  );
+  background-size: 200% 200%;
+  animation: liquidBorder 6s ease infinite;
+}
+
+@keyframes liquidBorder {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ============ MAGNETIC BUTTON ============ */
+
+.btn-liquid {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+
+  padding: 0.95rem 2rem;
+  border-radius: var(--radius-full);
+
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  color: #0a0c0e;
+  background: linear-gradient(
+    135deg,
+    var(--accent-primary-light) 0%,
+    var(--accent-primary) 50%,
+    var(--accent-primary-dark) 100%
+  );
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+
+  border: none;
+  overflow: hidden;
+  cursor: pointer;
+  isolation: isolate;
+
+  transition:
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-position 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 500ms ease;
+}
+
+.btn-liquid:hover {
+  background-position: 100% 50%;
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px -8px rgba(182, 154, 112, 0.5),
+    0 0 0 1px rgba(182, 154, 112, 0.3);
+}
+
+.btn-liquid:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Shine on button */
+.btn-liquid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+}
+
+.btn-liquid:hover::before {
+  left: 150%;
+}
+
+/* ============ FLOATING ORBS (ambient bg) ============ */
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(60px);
+  opacity: 0.35;
+  z-index: 0;
+  animation: orbFloat 12s ease-in-out infinite;
+}
+
+.orb-gold {
+  background: radial-gradient(circle, #b69a70 0%, transparent 70%);
+}
+
+.orb-cool {
+  background: radial-gradient(circle, #4a5a6a 0%, transparent 70%);
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -20px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+/* ============ SECTION / CARD PRIMITIVES ============ */
+
+.section-premium {
+  position: relative;
+  padding: clamp(4rem, 8vw, 8rem) var(--container-padding);
+  overflow: hidden;
+}
+
+.card-glass {
+  composes: glass liquid;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* ============ NOISE TEXTURE OVERLAY ============ */
+
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+/* ============ RESPONSIVE / ACCESSIBILITY ============ */
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid,
+  .liquid:hover,
+  .btn-liquid,
+  .btn-liquid:hover,
+  .orb,
+  .liquid-border {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+
+  .liquid::before,
+  .liquid::after,
+  .btn-liquid::before {
+    display: none;
+  }
+}

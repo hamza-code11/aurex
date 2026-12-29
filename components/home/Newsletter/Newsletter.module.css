@@ -1,0 +1,759 @@
+/* ===================================================
+   AUREX — Newsletter (Dispatch Card)
+   =================================================== */
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding-block: clamp(4rem, 10vh, 8rem);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* ============ AMBIENT BG ============ */
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+
+.orbA {
+  top: 5%;
+  right: -10%;
+  width: clamp(320px, 38vw, 560px);
+  height: clamp(320px, 38vw, 560px);
+  background: radial-gradient(circle, #b69a70 0%, transparent 70%);
+  opacity: 0.12;
+  animation: orbFloat 18s ease-in-out infinite;
+}
+
+.orbB {
+  bottom: 5%;
+  left: -10%;
+  width: clamp(300px, 34vw, 500px);
+  height: clamp(300px, 34vw, 500px);
+  background: radial-gradient(circle, #4a5a6a 0%, transparent 70%);
+  opacity: 0.12;
+  animation: orbFloat 22s ease-in-out infinite reverse;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.06); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(182, 154, 112, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182, 154, 112, 0.04) 1px, transparent 1px);
+  background-size: 70px 70px;
+  mask-image: radial-gradient(
+    ellipse 80% 70% at 50% 50%,
+    #000 30%,
+    transparent 80%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 70% at 50% 50%,
+    #000 30%,
+    transparent 80%
+  );
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ INNER ============ */
+.inner {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+
+  padding-inline: max(
+    var(--container-padding),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+}
+
+/* ============ SPLIT ============ */
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3rem);
+  align-items: stretch;
+}
+
+/* ============ LEFT ============ */
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 560px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  font-family: var(--font-bold), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.eyebrowLine {
+  width: 24px;
+  height: 1px;
+  background: color-mix(in srgb, var(--accent-primary) 60%, transparent);
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-extrabold), sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.titleAccent {
+  background: linear-gradient(
+    100deg,
+    var(--accent-primary-light) 0%,
+    var(--accent-primary) 45%,
+    var(--accent-primary-dark) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.lede {
+  margin: 0;
+  max-width: 480px;
+
+  font-family: var(--font-regular), sans-serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* Benefits */
+.benefits {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.benefit {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+
+  padding: 0.95rem 0.5rem 0.95rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--border-color) 50%, transparent);
+}
+
+.benefit:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 50%, transparent);
+}
+
+.benefitNum {
+  font-family: var(--font-extrabold), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--accent-primary);
+  padding-top: 0.2rem;
+  flex-shrink: 0;
+  min-width: 24px;
+}
+
+.benefitBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.benefitTitle {
+  margin: 0;
+  font-family: var(--font-bold), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.benefitDetail {
+  margin: 0;
+  font-family: var(--font-regular), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* ============ PERFORATION (desktop) ============ */
+.perforation {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+}
+
+.perfDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--border-color) 80%, transparent);
+  flex-shrink: 0;
+}
+
+.perfLine {
+  flex: 1;
+  width: 1px;
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--border-color) 80%, transparent) 50%,
+    transparent 50%
+  );
+  background-size: 1px 10px;
+  background-repeat: repeat-y;
+}
+
+/* ============ RIGHT — DISPATCH CARD ============ */
+.right {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--radius-2xl);
+
+  /* Glass + card look */
+  background: color-mix(in srgb, var(--bg-card) 65%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid color-mix(in srgb, var(--border-color) 55%, transparent);
+
+  box-shadow:
+    0 30px 80px -24px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  transition:
+    border-color 400ms ease,
+    box-shadow 500ms ease,
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] .card {
+  background: color-mix(in srgb, #1a1e22 72%, transparent);
+  border-color: color-mix(in srgb, var(--border-color) 65%, transparent);
+  box-shadow:
+    0 30px 80px -24px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(182, 154, 112, 0.1) inset;
+}
+
+/* Top light sheen */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Corner gold accent */
+.cardCorner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 84px;
+  height: 84px;
+
+  background: linear-gradient(
+    225deg,
+    color-mix(in srgb, var(--accent-primary) 22%, transparent) 0%,
+    transparent 60%
+  );
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Success state */
+.cardSuccess {
+  border-color: color-mix(in srgb, var(--accent-primary) 45%, transparent);
+  box-shadow:
+    0 30px 80px -24px rgba(182, 154, 112, 0.25),
+    0 0 0 1px rgba(182, 154, 112, 0.15) inset;
+}
+
+/* ---- Card top strip ---- */
+.cardTop {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px dashed color-mix(in srgb, var(--border-color) 70%, transparent);
+}
+
+.cardLabel {
+  font-family: var(--font-bold), sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.cardMeta {
+  font-family: var(--font-bold), sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---- Card body ---- */
+.cardBody {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.cardHeading {
+  margin: 0;
+
+  font-family: var(--font-extrabold), sans-serif;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.cardSub {
+  margin: 0;
+
+  font-family: var(--font-regular), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ---- Form ---- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.inputWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding: 0.35rem 0.35rem 0.35rem 1rem;
+  border-radius: var(--radius-full);
+
+  background: color-mix(in srgb, var(--bg-primary) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+
+  transition:
+    border-color 300ms ease,
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.inputWrap:focus-within {
+  border-color: var(--accent-primary);
+  background: color-mix(in srgb, var(--bg-primary) 90%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 15%, transparent);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  font-family: var(--font-regular), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  padding-block: 0.5rem;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Submit button */
+.submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-full);
+
+  font-family: var(--font-bold), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+
+  color: #0a0c0e;
+  background: linear-gradient(
+    135deg,
+    var(--accent-primary-light) 0%,
+    var(--accent-primary) 50%,
+    var(--accent-primary-dark) 100%
+  );
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+
+  transition:
+    background-position 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 300ms ease;
+}
+
+.submit:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 8px 20px -6px rgba(182, 154, 112, 0.55);
+}
+
+.submit:active {
+  transform: scale(0.97);
+}
+
+.submit span,
+.submit svg {
+  position: relative;
+  z-index: 1;
+}
+
+.submit svg {
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.submit:hover svg {
+  transform: translateX(2px);
+}
+
+/* Error */
+.error {
+  margin: 0;
+  padding-left: 1rem;
+  font-family: var(--font-bold), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #e57c73;
+}
+
+/* Micro copy */
+.micro {
+  margin: 0;
+  font-family: var(--font-regular), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ---- Success state body ---- */
+.cardSuccessBody {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  padding-block: 1rem;
+  flex: 1;
+}
+
+.successIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+
+  background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 45%, transparent);
+  color: var(--accent-primary);
+}
+
+/* ---- Card footer ---- */
+.cardFoot {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed color-mix(in srgb, var(--border-color) 70%, transparent);
+
+  font-family: var(--font-bold), sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cardFootDivider {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+/* ============ REVEAL ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ RESPONSIVE ============ */
+
+/* Desktop — split with perforation */
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: 1fr auto 1fr;
+    gap: clamp(2rem, 3vw, 3rem);
+    align-items: center;
+  }
+
+  .perforation {
+    display: flex;
+    height: 100%;
+    align-self: stretch;
+    padding-block: 1rem;
+  }
+
+  .right {
+    justify-content: flex-end;
+  }
+
+  .card {
+    max-width: 440px;
+  }
+}
+
+/* Tablet — stack, no perforation */
+@media (max-width: 1023px) {
+  .left {
+    max-width: 100%;
+  }
+
+  .card {
+    max-width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .title {
+    font-size: clamp(1.85rem, 8vw, 2.6rem);
+  }
+
+  .lede {
+    font-size: 0.9rem;
+  }
+
+  .benefit {
+    padding: 0.85rem 0;
+  }
+
+  .benefitTitle {
+    font-size: 0.88rem;
+  }
+
+  .benefitDetail {
+    font-size: 0.78rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+    border-radius: var(--radius-xl);
+  }
+
+  .cardTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .cardHeading {
+    font-size: 1.4rem;
+  }
+
+  .cardSub {
+    font-size: 0.82rem;
+  }
+
+  /* Stack input + button on small screens */
+  .inputWrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .input {
+    padding: 0.65rem 0.75rem;
+    text-align: left;
+  }
+
+  .submit {
+    width: 100%;
+    justify-content: center;
+    padding: 0.7rem 1rem;
+  }
+
+  .error {
+    padding-left: 0.75rem;
+  }
+
+  .cardFoot {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.55rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .cardHeading {
+    font-size: 1.25rem;
+  }
+
+  .benefitNum {
+    min-width: 20px;
+    font-size: 0.62rem;
+  }
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+  .orb {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .card,
+  .submit,
+  .submit svg,
+  .inputWrap {
+    transition: none !important;
+  }
+}

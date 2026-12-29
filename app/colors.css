@@ -1,0 +1,100 @@
+
+/* src/styles/colors.css */
+
+/* =====================================
+   AUREX AUTOMOTIVE STUDIO
+   MODERN LUXURY DESIGN SYSTEM
+   ===================================== */
+
+/* =====================================
+   LIGHT THEME
+   ===================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --bg-primary: #F4F3EF;
+  --bg-secondary: #EBEAE5;
+  --bg-tertiary: #E1E0DA;
+  --bg-card: #FFFFFF;
+  --bg-input: #FFFFFF;
+
+  /* Text */
+  --text-primary: #101214;
+  --text-secondary: #50565B;
+  --text-muted: #777D82;
+  --text-light: #A0A5A8;
+
+  /* Borders */
+  --border-color: #DAD9D2;
+  --border-light: #EAE9E4;
+  --border-focus: #A88B60;
+
+  /* Brand Colors */
+  --accent-primary: #A88B60;
+  --accent-primary-dark: #896E46;
+  --accent-primary-light: #BFA77F;
+  --accent-secondary: #C7B99F;
+  --accent-tertiary: #DED4C2;
+  --accent-ultra-light: #F1EDE5;
+
+  /* Status Colors */
+  --success: #28845B;
+  --success-light: #E6F3EB;
+  --warning: #B98232;
+  --warning-light: #F9F0DF;
+  --danger: #B94B43;
+  --danger-light: #F8E9E7;
+
+  /* Constants */
+  --text-on-image: #FFFFFF;
+  --overlay-dark: #000000;
+}
+
+/* =====================================
+   DARK THEME
+   ===================================== */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --bg-primary: #101214;
+  --bg-secondary: #15191C;
+  --bg-tertiary: #202428;
+  --bg-card: #191D20;
+  --bg-input: #202428;
+
+  /* Text */
+  --text-primary: #F4F3EF;
+  --text-secondary: #C2C5C5;
+  --text-muted: #92989C;
+  --text-light: #6F777C;
+
+  /* Borders */
+  --border-color: #343A3F;
+  --border-light: #272D31;
+  --border-focus: #B69A70;
+
+  /* Brand Colors */
+  --accent-primary: #B69A70;
+  --accent-primary-dark: #92774E;
+  --accent-primary-light: #D0B78F;
+  --accent-secondary: #A68D68;
+  --accent-tertiary: #66563F;
+  --accent-ultra-light: #30291F;
+
+  /* Status Colors */
+  --success: #55B98A;
+  --success-light: #19352A;
+  --warning: #E2B45D;
+  --warning-light: #382D1C;
+  --danger: #E57C73;
+  --danger-light: #3A211F;
+
+  /* Constants */
+  --text-on-image: #FFFFFF;
+  --overlay-dark: #000000;
+}
+

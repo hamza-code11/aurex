@@ -1,0 +1,206 @@
+/* ===================================================
+   AUREX — Gallery Footer CTA
+   =================================================== */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+
+  padding-top: clamp(1.5rem, 3vh, 2.5rem);
+  border-top: 1px solid color-mix(in srgb, var(--border-color) 50%, transparent);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 520px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  font-family: var(--font-bold), sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.eyebrowLine {
+  width: 20px;
+  height: 1px;
+  background: color-mix(in srgb, var(--accent-primary) 60%, transparent);
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-extrabold), sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.titleAccent {
+  background: linear-gradient(
+    100deg,
+    var(--accent-primary-light) 0%,
+    var(--accent-primary) 45%,
+    var(--accent-primary-dark) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.lede {
+  margin: 0;
+  font-family: var(--font-regular), sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  min-height: 46px;
+  padding: 0.85rem 1.6rem;
+
+  font-family: var(--font-bold), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+
+  color: #0a0c0e;
+  background: linear-gradient(
+    135deg,
+    var(--accent-primary-light) 0%,
+    var(--accent-primary) 50%,
+    var(--accent-primary-dark) 100%
+  );
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  isolation: isolate;
+
+  transition:
+    transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-position 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 400ms ease;
+}
+
+.primary:hover {
+  background-position: 100% 50%;
+  box-shadow:
+    0 12px 32px -8px rgba(182, 154, 112, 0.55),
+    0 0 0 1px rgba(182, 154, 112, 0.3);
+}
+
+@media (hover: hover) {
+  .primary:hover { transform: translateY(-2px); }
+}
+
+.primary span,
+.primary svg {
+  position: relative;
+  z-index: 1;
+}
+
+.primary svg {
+  transition: transform 300ms ease;
+}
+
+.primary:hover svg {
+  transform: translateX(3px);
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  font-family: var(--font-bold), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+
+  padding-bottom: 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 80%, transparent);
+  transition: color 300ms ease, border-color 300ms ease, gap 300ms ease;
+}
+
+.secondary:hover {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  gap: 0.6rem;
+}
+
+.secondary svg {
+  transition: transform 300ms ease;
+}
+
+.secondary:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 767px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .secondary {
+    align-self: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .primary svg,
+  .secondary,
+  .secondary svg {
+    transition: none !important;
+  }
+
+  .primary:hover {
+    transform: none;
+  }
+}

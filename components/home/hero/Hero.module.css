@@ -1,0 +1,171 @@
+/* Full screen sections */
+.hero,
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--overlay-dark);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.hero { padding-top: var(--header-height); }
+.panel { justify-content: flex-end; }
+
+/* Images */
+.image,
+.panelImage {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.image { object-position: 70% center; }
+
+.panelImage {
+  scale: 1.08;
+  transition: scale 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel[data-visible] .panelImage { scale: 1; }
+
+/* Overlay on every image */
+.hero::after,
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.6) 35%, transparent 75%),
+    linear-gradient(to top, rgb(0 0 0 / 0.85), transparent 50%);
+}
+
+/* Content */
+.content,
+.services,
+.panelContent {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--spacing-2xl);
+}
+
+.panelContent { padding-bottom: clamp(3rem, 10vh, 6rem); }
+
+.panelContent > * {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 0.7s ease,
+    translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel[data-visible] .panelContent > * { opacity: 1; translate: 0 0; }
+.panel[data-visible] .panelContent > :nth-child(2) { transition-delay: 0.1s; }
+.panel[data-visible] .panelContent > :nth-child(3) { transition-delay: 0.2s; }
+.panel[data-visible] .panelContent > :nth-child(4) { transition-delay: 0.3s; }
+
+.kicker {
+  color: var(--accent-primary-light);
+  font-size: var(--font-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title,
+.panelTitle {
+  margin-top: var(--spacing-md);
+  color: var(--text-on-image);
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.title { text-transform: uppercase; }
+.panelTitle { max-width: 16ch; font-size: clamp(1.9rem, 3.6vw, 3rem); }
+.accent { display: block; color: var(--accent-primary); }
+
+.text {
+  max-width: 30rem;
+  margin-top: var(--spacing-md);
+  color: rgb(255 255 255 / 0.8);
+  line-height: 1.7;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}
+
+.primary,
+.secondary {
+  padding: 0.8rem 1.5rem;
+  border: 1px solid var(--accent-primary);
+  border-radius: var(--radius-full);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  transition: background-color var(--transition-normal);
+}
+
+.primary { background: var(--accent-primary); color: #0a0c0e; }
+.primary:hover { background: var(--accent-primary-light); }
+.secondary { border-color: rgb(255 255 255 / 0.35); color: var(--text-on-image); }
+.secondary:hover { background: rgb(255 255 255 / 0.12); }
+
+/* Services strip */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-xl);
+  padding-bottom: var(--spacing-2xl);
+  list-style: none;
+}
+
+.services li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  color: rgb(255 255 255 / 0.65);
+  font-size: var(--font-sm);
+}
+
+.services li:first-child { border-color: var(--accent-primary); }
+.services strong { color: var(--text-on-image); }
+
+@media (max-width: 768px) {
+  .image { object-position: 55% center; }
+
+  .hero::after,
+  .panel::after {
+    background: linear-gradient(to top, rgb(0 0 0 / 0.94), rgb(0 0 0 / 0.6) 55%, rgb(0 0 0 / 0.25));
+  }
+
+  .content { justify-content: flex-end; }
+  .services { gap: var(--spacing-sm); }
+  .services li { font-size: var(--font-xs); }
+  .services span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelImage { scale: 1; }
+  .panelContent > * { opacity: 1; translate: none; }
+}
+
