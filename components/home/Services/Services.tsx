@@ -50,7 +50,6 @@ const SERVICES = [
     detail:
       "Self-healing polyurethane film — invisible armour against stone chips, scratches and UV. Full-front, track-pack or full-body installs.",
     image: "/services/ppf.webp",
-    href: "/services/ppf",
     meta: ["8.0 mil thickness", "10-year warranty", "Self-healing"],
   },
   {
@@ -58,7 +57,6 @@ const SERVICES = [
     detail:
       "Deep gloss, hydrophobic finish that chemically bonds to paint — easier washes, lasting shine, UV-resistant.",
     image: "/services/Ceramic.webp",
-    href: "/services/ceramic",
     meta: ["9H hardness", "Hydrophobic", "5-year durability"],
   },
   {
@@ -66,7 +64,6 @@ const SERVICES = [
     detail:
       "Multi-stage machine polishing that removes swirls, oxidation and light scratches — restores depth and clarity.",
     image: "/services/Correction.webp",
-    href: "/services/paint-correction",
     meta: ["1–3 stage", "Swirl-free", "Gloss enhancement"],
   },
   {
@@ -74,7 +71,6 @@ const SERVICES = [
     detail:
       "Leather care, fabric extraction and panel-safe cleaning — every surface, hand-finished, factory-fresh.",
     image: "/services/Interior.webp",
-    href: "/services/interior",
     meta: ["Leather care", "Extraction", "Odour removal"],
   },
   {
@@ -82,7 +78,6 @@ const SERVICES = [
     detail:
       "Ceramic and hybrid films for heat rejection, privacy and UV protection — legal shades, factory-clean install.",
     image: "/services/tinting.webp",
-    href: "/services/tinting",
     meta: ["Heat rejection", "UV block", "Legal shades"],
   },
   {
@@ -90,7 +85,6 @@ const SERVICES = [
     detail:
       "Hand wash, decontamination and film-safe sealant — keeps your finish concourse-ready between full details.",
     image: "/services/Wash.webp",
-    href: "/services/maintenance",
     meta: ["Hand wash", "Decon", "Film-safe"],
   },
 ];
@@ -103,7 +97,11 @@ export default function Services() {
   const currentIndex = hovered !== null ? hovered : active;
 
   return (
-    <section className={styles.section} aria-labelledby="services-title" id="services">
+    <section
+      className={styles.section}
+      aria-labelledby="services-title"
+      id="services"
+    >
       {/* ===== Ambient bg ===== */}
       <div className={styles.bg} aria-hidden="true">
         <div className={`${styles.orb} ${styles.orbA}`} />
@@ -155,7 +153,8 @@ export default function Services() {
                     onMouseLeave={() => setHovered(null)}
                     onFocus={() => setActive(i)}
                   >
-                    <Link href={s.href} className={styles.rowLink}>
+                    {/* Row content — no link, just display */}
+                    <div className={styles.rowLink}>
                       {/* Title + arrow row */}
                       <div className={styles.rowHead}>
                         <h3 className={styles.rowTitle}>{s.title}</h3>
@@ -200,7 +199,7 @@ export default function Services() {
                           className={styles.rowMobileImageImg}
                         />
                       </div>
-                    </Link>
+                    </div>
                   </li>
                 </Reveal>
               );

@@ -10,6 +10,7 @@ const SERVICES = [
   { label: "Paint Correction", href: "/services" },
   { label: "Interior Detailing", href: "/services" },
   { label: "Window Tinting", href: "/services" },
+  { label: "Maintenance Wash", href: "/services" },
 ];
 
 const COMPANY = [

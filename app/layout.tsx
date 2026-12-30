@@ -5,12 +5,10 @@ import Navbar from "@/components/layout/navbar/Navbar";
 import Footer from "@/components/layout/footer/Footer";
 import BackToTop from "@/components/ui/BackToTop";
 import SplashScreen from "@/components/ui/SplashScreen";
+import JsonLd from "@/components/seo/JsonLd";
 import { BRAND } from "@/config/brand";
 
-/* ============================================================
-   FONT — Inter (3 weights only: 400, 700, 800)
-   Files at: src/app/fonts/
-   ============================================================ */
+/* FONT — Inter (400, 700, 800) */
 const inter = localFont({
   src: [
     { path: "./fonts/Inter-Regular.ttf", weight: "400", style: "normal" },
@@ -22,11 +20,22 @@ const inter = localFont({
   fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 });
 
-const SITE_URL = BRAND.url || "https://aurex.studio";
+const SITE_URL = BRAND.url || "https://aurex-brown-three.vercel.app";
 const DESCRIPTION =
   "Premium Paint Protection Film, ceramic coating and precision automotive detailing — engineered to preserve your vehicle's finish.";
 
-/* ---------- Metadata ---------- */
+/* AM/PM → 24-hour */
+function to24h(time: string) {
+  const m = time.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+  if (!m) return time;
+  let h = parseInt(m[1], 10);
+  const min = m[2];
+  const mer = (m[3] || "").toUpperCase();
+  if (mer === "PM" && h !== 12) h += 12;
+  if (mer === "AM" && h === 12) h = 0;
+  return `${String(h).padStart(2, "0")}:${min}`;
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -46,20 +55,72 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: "/",
     siteName: "AUREX Automotive Studio",
     title: "AUREX Automotive Studio | Premium PPF & Detailing",
     description: DESCRIPTION,
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "AUREX Automotive Studio",
+      },
+    ],
   },
-  twitter: {
-    card: "summary_large_image",
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
+  icons: { icon: "/favicon.ico" },
+};
+
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: BRAND.name,
+  description: DESCRIPTION,
+  publisher: { "@id": `${SITE_URL}/#business` },
+};
+
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "AutomotiveBusiness",
+  "@id": `${SITE_URL}/#business`,
+  name: BRAND.name,
+  url: SITE_URL,
+  image: `${SITE_URL}${BRAND.logo.dark}`,
+  logo: `${SITE_URL}${BRAND.logo.dark}`,
+  telephone: BRAND.phone || undefined,
+  email: BRAND.email || undefined,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: BRAND.shop || undefined,
+    addressLocality: "Karachi",
+    addressRegion: "Sindh",
+    addressCountry: "PK",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  icons: {
-    icon: "/favicon.ico",
-  },
+  openingHoursSpecification: BRAND.workingHours.days
+    .filter((d) => !d.closed && d.open && d.close)
+    .map((d) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: d.day,
+      opens: to24h(d.open),
+      closes: to24h(d.close),
+    })),
+  sameAs: [BRAND.social.facebook, BRAND.social.instagram].filter(Boolean),
+  priceRange: "$$$",
+  makesOffer: [
+    "Paint Protection Film (PPF)",
+    "Ceramic Coating",
+    "Paint Correction",
+    "Interior Detailing",
+    "Window Tinting",
+  ].map((name) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name },
+  })),
 };
 
 export default function RootLayout({
@@ -67,64 +128,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  /* ---------- JSON-LD: WebSite ---------- */
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": `${SITE_URL}/#website`,
-    url: SITE_URL,
-    name: BRAND.name,
-    description: DESCRIPTION,
-    publisher: { "@id": `${SITE_URL}/#business` },
-  };
-
-  /* ---------- JSON-LD: AutoDetailing ---------- */
-  const businessSchema = {
-    "@context": "https://schema.org",
-    "@type": "AutoDetailing",
-    "@id": `${SITE_URL}/#business`,
-    name: BRAND.name,
-    image: `${SITE_URL}${BRAND.logo.dark}`,
-    url: SITE_URL,
-    telephone: BRAND.phone || undefined,
-    email: BRAND.email || undefined,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: BRAND.shop || "Studio Address",
-      addressCountry: "AE",
-    },
-    openingHoursSpecification: BRAND.workingHours.days
-      .filter((d) => !d.closed && d.open && d.close)
-      .map((d) => ({
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: d.day,
-        opens: d.open,
-        closes: d.close,
-      })),
-    sameAs: [
-      BRAND.social.facebook,
-      BRAND.social.instagram,
-      BRAND.social.whatsapp,
-    ].filter(Boolean),
-    priceRange: "$$$",
-    makesOffer: [
-      "Paint Protection Film (PPF)",
-      "Ceramic Coating",
-      "Paint Correction",
-      "Interior Detailing",
-      "Window Tinting",
-    ].map((name) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name },
-    })),
-  };
-
   return (
-    <html
-      lang="en"
-      className={inter.variable}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         {/* Theme bootstrap */}
         <script
@@ -132,15 +137,8 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`,
           }}
         />
-        {/* Structured data */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
-        />
+        <JsonLd data={websiteSchema} />
+        <JsonLd data={businessSchema} />
       </head>
       <body>
         <SplashScreen />

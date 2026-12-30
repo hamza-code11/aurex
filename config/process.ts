@@ -65,7 +65,7 @@ export const PROCESS_CONTENT = {
   actions: {
     primary: {
       label: "Book an appointment",
-      href: "/contact",
+      href: "/booking",
     },
     secondary: {
       label: "Explore all services",

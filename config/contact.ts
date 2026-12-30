@@ -38,7 +38,7 @@ export const CONTACT_PAGE = {
       },
       {
         key: "shop",
-        label: "Studio",
+        label: "Address",
         note: "By appointment — book before visiting.",
         directions: true,
       },

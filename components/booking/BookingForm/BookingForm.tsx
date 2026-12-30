@@ -45,18 +45,8 @@ function toIso(d: Date) {
 }
 
 const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
 ];
 
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
@@ -108,12 +98,7 @@ function CalendarPicker({
   return (
     <div className={styles.calendar}>
       <div className={styles.calHead}>
-        <button
-          type="button"
-          className={styles.calNav}
-          onClick={prevMonth}
-          aria-label="Previous month"
-        >
+        <button type="button" className={styles.calNav} onClick={prevMonth} aria-label="Previous month">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M15 18l-6-6 6-6" />
           </svg>
@@ -123,12 +108,7 @@ function CalendarPicker({
           {MONTHS[view.month]} {view.year}
         </span>
 
-        <button
-          type="button"
-          className={styles.calNav}
-          onClick={nextMonth}
-          aria-label="Next month"
-        >
+        <button type="button" className={styles.calNav} onClick={nextMonth} aria-label="Next month">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 18l6-6-6-6" />
           </svg>
@@ -169,13 +149,25 @@ function CalendarPicker({
   );
 }
 
+/* ---------- Props ---------- */
+type BookingFormProps = {
+  /** Pre-selected service id from URL ?service=... */
+  initialService?: string;
+};
+
 /* ---------- Main ---------- */
-export default function BookingForm() {
+export default function BookingForm({ initialService = "" }: BookingFormProps) {
   const { label, ticketNo, services, timeSlots, labels, placeholders, optional, submit } =
     BOOKING_CONTENT.form;
 
+  /* ✅ Validate initial service against available services */
+  const validInitial = useMemo(() => {
+    if (!initialService) return "";
+    return services.some((s) => s.id === initialService) ? initialService : "";
+  }, [initialService, services]);
+
   const [form, setForm] = useState({
-    service: "",
+    service: validInitial,
     brand: "",
     model: "",
     year: "",
@@ -210,7 +202,6 @@ export default function BookingForm() {
 
   return (
     <form className={styles.card} onSubmit={onSubmit} noValidate>
-      {/* Card top strip */}
       <div className={styles.cardTop}>
         <span className={styles.cardLabel}>{label}</span>
         <span className={styles.cardNo}>{ticketNo}</span>
@@ -340,7 +331,6 @@ export default function BookingForm() {
 
         {/* ===== Date + time ===== */}
         <div className={styles.row}>
-          {/* Date */}
           <div className={styles.field} ref={dateRef}>
             <label className={styles.fieldLabel}>{labels.date}</label>
 
@@ -393,7 +383,6 @@ export default function BookingForm() {
             )}
           </div>
 
-          {/* Time */}
           <div className={styles.field} ref={timeRef}>
             <label className={styles.fieldLabel}>{labels.time}</label>
 
@@ -508,7 +497,7 @@ export default function BookingForm() {
           />
         </div>
 
-        {/* ===== Notes — taller ===== */}
+        {/* ===== Notes ===== */}
         <div className={styles.field}>
           <label htmlFor="notes" className={styles.fieldLabel}>
             {labels.notes}{" "}
@@ -525,20 +514,10 @@ export default function BookingForm() {
         </div>
       </div>
 
-      {/* Card footer */}
       <div className={styles.foot}>
         <button type="submit" className={styles.submit}>
           <span>{submit.label}</span>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </button>
@@ -547,3 +526,4 @@ export default function BookingForm() {
     </form>
   );
 }
+

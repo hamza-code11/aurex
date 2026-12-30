@@ -1,18 +1,39 @@
 import type { Metadata } from "next";
 import { TERMS_PAGE } from "@/config/terms";
+import { BRAND } from "@/config/brand";
 import styles from "./page.module.css";
 
 import TermsHeader from "@/components/terms/TermsHeader/TermsHeader";
 import TermsContent from "@/components/terms/TermsContent/TermsContent";
 
+const { title, description } = TERMS_PAGE.meta;
+const shareTitle = `${title} | ${BRAND.name}`;
+
 export const metadata: Metadata = {
-  title: TERMS_PAGE.meta.title,
-  description: TERMS_PAGE.meta.description,
+  title,
+  description,
+  alternates: { canonical: "/terms" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: BRAND.name,
+    url: "/terms",
+    title: shareTitle,
+    description,
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: BRAND.name,
+      },
+    ],
+  },
 };
 
 export default function TermsPage() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       {/* Ambient background */}
       <div className={styles.bg} aria-hidden="true">
         <div className={`${styles.orb} ${styles.orbA}`} />
@@ -25,6 +46,6 @@ export default function TermsPage() {
         <TermsHeader />
         <TermsContent />
       </div>
-    </main>
+    </div>
   );
 }

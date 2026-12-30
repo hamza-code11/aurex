@@ -9,10 +9,8 @@ import styles from "./ServicesGallery.module.css";
 export default function ServicesGallery() {
   const { services } = SERVICES_PAGE;
   const [activeId, setActiveId] = useState<string>(services[0].id);
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  const currentId = hoveredId ?? activeId;
-  const active = services.find((s) => s.id === currentId) ?? services[0];
+  const active = services.find((s) => s.id === activeId) ?? services[0];
 
   return (
     <div className={styles.wrap}>
@@ -23,9 +21,9 @@ export default function ServicesGallery() {
           <div
             key={s.id}
             className={`${styles.bannerSlide} ${
-              s.id === currentId ? styles.bannerSlideActive : ""
+              s.id === activeId ? styles.bannerSlideActive : ""
             }`}
-            aria-hidden={s.id !== currentId}
+            aria-hidden={s.id !== activeId}
           >
             <Image
               src={s.image}
@@ -57,7 +55,7 @@ export default function ServicesGallery() {
         <nav className={styles.tabs} aria-label="Services">
           <ul className={styles.tabList}>
             {services.map((s) => {
-              const isActive = s.id === currentId;
+              const isActive = s.id === activeId;
               return (
                 <li key={s.id}>
                   <button
@@ -66,10 +64,7 @@ export default function ServicesGallery() {
                       isActive ? styles.tabActive : ""
                     }`}
                     onClick={() => setActiveId(s.id)}
-                    onMouseEnter={() => setHoveredId(s.id)}
-                    onMouseLeave={() => setHoveredId(null)}
-                    onFocus={() => setActiveId(s.id)}
-                    aria-pressed={s.id === activeId}
+                    aria-pressed={isActive}
                   >
                     <span className={styles.tabNum}>{s.num}</span>
                     <span className={styles.tabTitle}>{s.title}</span>
@@ -95,7 +90,9 @@ export default function ServicesGallery() {
             </div>
             <div className={styles.metaBlock}>
               <span className={styles.metaLabel}>Service</span>
-              <span className={styles.metaValue}>0{services.indexOf(active) + 1} / 06</span>
+              <span className={styles.metaValue}>
+                0{services.indexOf(active) + 1} / 06
+              </span>
             </div>
           </div>
 
@@ -120,7 +117,10 @@ export default function ServicesGallery() {
 
           {/* CTA */}
           <div className={styles.detailActions}>
-            <Link href={active.href} className={styles.primary}>
+            <Link
+              href={`/booking?service=${active.id}`}
+              className={styles.primary}
+            >
               <span>Book this service</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M13 6l6 6-6 6" />

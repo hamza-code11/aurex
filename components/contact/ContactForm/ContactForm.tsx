@@ -5,13 +5,13 @@ import { CONTACT_PAGE } from "@/config/contact";
 import styles from "./ContactForm.module.css";
 
 export default function ContactForm() {
-  const { label, ticketNo, fields, placeholders, subjects, submit } =
+  const { label, ticketNo, fields, placeholders, submit } =
     CONTACT_PAGE.form;
 
   const [form, setForm] = useState({
     name: "",
     email: "",
-    subject: subjects[0],
+    subject: "",
     message: "",
   });
 
@@ -66,23 +66,20 @@ export default function ContactForm() {
           </div>
         </div>
 
-        {/* Subject */}
+        {/* Subject — text input */}
         <div className={styles.field}>
           <label htmlFor="subject" className={styles.fieldLabel}>
             {fields.subject}
           </label>
-          <select
+          <input
             id="subject"
+            type="text"
             value={form.subject}
             onChange={(e) => set("subject", e.target.value)}
-            className={styles.select}
-          >
-            {subjects.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
+            placeholder={placeholders.subject}
+            className={styles.input}
+            autoComplete="off"
+          />
         </div>
 
         {/* Message */}

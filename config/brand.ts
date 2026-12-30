@@ -7,7 +7,7 @@ export const BRAND = {
   highlight: "AUREX",
   suffix: "Automotive Studio",
 
-  url: "",
+  url: "https://aurex-brown-three.vercel.app",
 
   logo: {
     light: "/logo/light.png",
