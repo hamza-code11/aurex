@@ -1,0 +1,27 @@
+.bar {
+  position: fixed;
+  z-index: 900;
+  left: 16px;
+  right: 16px;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #0b0b0b;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+}
+.text { flex: 1; margin: 0; display: grid; gap: 2px; font-size: 14px; }
+.text span { opacity: 0.7; font-size: 13px; }
+.install, .close { cursor: pointer; font: inherit; border: 0; }
+.install {
+  background: #fff;
+  color: #0b0b0b;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+.close { background: none; color: inherit; padding: 8px; }

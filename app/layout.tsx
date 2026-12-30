@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/layout/navbar/Navbar";
@@ -8,6 +8,8 @@ import SplashScreen from "@/components/ui/SplashScreen";
 import ScrollToTop from "@/components/layout/ScrollToTop";
 import JsonLd from "@/components/seo/JsonLd";
 import { BRAND } from "@/config/brand";
+import ServiceWorkerRegistration from "@/components/pwa/ServiceWorkerRegistration";
+import InstallPrompt from "@/components/pwa/InstallPrompt";
 
 /* FONT — Inter (400, 700, 800) */
 const inter = localFont({
@@ -71,7 +73,15 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
-  icons: { icon: "/favicon.ico" },
+  icons: { icon: "/favicon.ico", apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "AUREX", statusBarStyle: "black" },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0B0B0B",
 };
 
 
@@ -138,16 +148,23 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`,
           }}
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__installEvent=e;window.dispatchEvent(new Event('install-ready'));});`,
+          }}
+        />
         <JsonLd data={websiteSchema} />
         <JsonLd data={businessSchema} />
       </head>
       <body>
+        <ServiceWorkerRegistration />
         <ScrollToTop />
         <SplashScreen />
         <Navbar />
         <main>{children}</main>
         <Footer />
         <BackToTop />
+        <InstallPrompt />
       </body>
     </html>
   );
