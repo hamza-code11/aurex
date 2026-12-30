@@ -69,11 +69,6 @@ export const TESTIMONIALS_CONTENT = {
     },
   ],
 
-  stats: [
-    { label: "Average rating", value: "4.9", suffix: "/5", decimal: true },
-    { label: "Verified reviews", value: "180", suffix: "+", decimal: false },
-    { label: "Would recommend", value: "98", suffix: "%", decimal: false },
-  ],
 } as const;
 
 export type TestimonialEntry = (typeof TESTIMONIALS_CONTENT.entries)[number];

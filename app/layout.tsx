@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/navbar/Navbar";
 import Footer from "@/components/layout/footer/Footer";
 import BackToTop from "@/components/ui/BackToTop";
 import SplashScreen from "@/components/ui/SplashScreen";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 import JsonLd from "@/components/seo/JsonLd";
 import { BRAND } from "@/config/brand";
 
@@ -141,6 +142,7 @@ export default function RootLayout({
         <JsonLd data={businessSchema} />
       </head>
       <body>
+        <ScrollToTop />
         <SplashScreen />
         <Navbar />
         <main>{children}</main>

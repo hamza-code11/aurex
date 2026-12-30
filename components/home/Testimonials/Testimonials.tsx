@@ -117,7 +117,7 @@ function Counter({
 
 /* ---------- Main ---------- */
 export default function Testimonials() {
-  const { eyebrow, title, lede, entries, stats } = TESTIMONIALS_CONTENT;
+  const { eyebrow, title, lede, entries } = TESTIMONIALS_CONTENT;
 
   /* ✅ explicit string type — allows switching between "01" | "02" | ... */
   const [activeId, setActiveId] = useState<string>(entries[0].id);
@@ -249,24 +249,6 @@ export default function Testimonials() {
             </article>
           </div>
         </div>
-
-        {/* ===== Stats bar ===== */}
-        <Reveal delay={150}>
-          <dl className={styles.stats}>
-            {stats.map((s) => (
-              <div key={s.label} className={styles.stat}>
-                <dt>{s.label}</dt>
-                <dd>
-                  <Counter
-                    end={parseFloat(s.value)}
-                    suffix={s.suffix}
-                    decimal={s.decimal}
-                  />
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
       </div>
     </section>
   );
