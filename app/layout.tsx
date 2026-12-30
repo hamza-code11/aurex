@@ -104,7 +104,6 @@ export default function RootLayout({
     sameAs: [
       BRAND.social.facebook,
       BRAND.social.instagram,
-      BRAND.social.youtube,
       BRAND.social.whatsapp,
     ].filter(Boolean),
     priceRange: "$$$",
