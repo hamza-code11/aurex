@@ -14,7 +14,6 @@ const SERVICES = [
 ];
 
 const COMPANY = [
-  { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Gallery", href: "/gallery" },
   { label: "About", href: "/about" },
